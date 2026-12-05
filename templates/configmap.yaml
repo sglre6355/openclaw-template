@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/name: openclaw
+    app.kubernetes.io/instance: {{ .Release.Name }}
+{{- $config := .Files.Get "files/openclaw.json" | fromJson }}
+{{- with .Values.ownerAllowFrom }}
+{{- $_ := set $config "commands" (dict "ownerAllowFrom" .) }}
+{{- end }}
+data:
+  openclaw.json: |
+    {{- $config | toPrettyJson | nindent 4 }}
+  known_hosts: |
+    {{- .Files.Get "files/known_hosts" | nindent 4 }}
+  no-reply-guard.js: |
+    {{- .Files.Get "files/plugins/no-reply-guard.js" | nindent 4 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-scripts
+  labels:
+    app.kubernetes.io/name: openclaw
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  {{- (.Files.Glob "files/scripts/*").AsConfig | nindent 2 }}

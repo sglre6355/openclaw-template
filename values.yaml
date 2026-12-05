@@ -1,0 +1,16 @@
+image:
+  repository: ghcr.io/openclaw/openclaw
+  tag: slim
+
+# Name of the Secret that holds the persona's credentials.
+secretName: ""
+
+# SSH URL of the persona's workspace repository.
+workspace:
+  repository: ""
+
+# Entries such as `discord:user:<id>` for `commands.ownerAllowFrom`.
+ownerAllowFrom: []
+
+persistence:
+  size: 10Gi

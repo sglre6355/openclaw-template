@@ -1,0 +1,81 @@
+{
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token"
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "opencode-go/deepseek-v4.1-flash",
+        "fallbacks": [
+          "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+          "openrouter/google/gemma-4-31b-it:free",
+          "openrouter/nvidia/nemotron-3.5-super-vl:free"
+        ]
+      },
+      "imageModel": {
+        "primary": "opencode-go/deepseek-v4.1-flash",
+        "fallbacks": [
+          "openrouter/nvidia/nemotron-3.5-super-vl:free",
+          "openrouter/google/gemma-4-31b-it:free"
+        ]
+      },
+      "typingMode": "message"
+    }
+  },
+  "messages": {
+    "groupChat": {
+      "unmentionedInbound": "room_event",
+      "visibleReplies": "message_tool"
+    }
+  },
+  "plugins": {
+    "load": {
+      "paths": ["/etc/openclaw/plugins/no-reply-guard.js"]
+    },
+    "entries": {
+      "discord": {
+        "enabled": true
+      },
+      "parallel": {
+        "enabled": true
+      },
+      "no-reply-guard": {
+        "enabled": true
+      }
+    }
+  },
+  "tools": {
+    "web": {
+      "search": {
+        "provider": "parallel-free"
+      }
+    }
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "token": {
+        "source": "env",
+        "provider": "default",
+        "id": "DISCORD_BOT_TOKEN"
+      },
+      "intents": {
+        "messageContent": true
+      },
+      "groupPolicy": "open",
+      "guilds": {
+        "*": {
+          "requireMention": false
+        }
+      },
+      "ackReaction": "",
+      "streaming": {
+        "mode": "off"
+      },
+      "joinIntro": false
+    }
+  }
+}

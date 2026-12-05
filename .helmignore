@@ -1,0 +1,10 @@
+.git/
+.gitignore
+.helmignore
+.direnv/
+.envrc
+flake.nix
+flake.lock
+.rumdl_cache/
+.rumdl.toml
+README.md
